@@ -36,6 +36,10 @@ class FilamentDonkeyServiceProvider extends ServiceProvider
         $this->app->singleton('filament-donkey', function ($app) {
             return new FilamentDonkey();
         });
+
+        $this->app->singleton(SettingsManager::class, function ($app) {
+            return new SettingsManager();
+        });
     }
 
     /**
