@@ -76,6 +76,60 @@ class ProjectSettings extends ConfigurationPage
 
 
 
+### Register Settings from a Package
+
+![alt text](image.png)
+Any package can add its own settings to the `ProjectSettings` page without editing the page class. Register them in the package's `boot()` method using the `Settings` facade:
+
+```php
+use Avexsoft\FilamentDonkey\Facades\Settings;
+
+public function boot(): void
+{
+    if (! class_exists(Settings::class)) {
+        return;
+    }
+
+    Settings::group('Blog')
+        ->section('General')
+        ->attributes([
+            'aside' => true,
+            'description' => 'Blog configuration options',
+        ])
+        ->for('blog.enabled', 'toggle', [
+            'label' => 'Enable blog',
+            'helperText' => 'Show the blog on the public site',
+        ])
+        ->for('blog.title', 'text', [
+            'label' => 'Blog title',
+            'placeholder' => 'My Blog',
+        ])
+        ->section('Pagination')
+        ->for('blog.per_page', 'text', [
+            'label' => 'Posts per page',
+            'inputMode' => 'numeric',
+        ]);
+}
+```
+
+- Each `group()` becomes a tab on the `ProjectSettings` page.
+- Each `section()` becomes a `Section` inside that tab.
+- `for($key, $type, $attributes)` registers a config key as a field. Supported types:
+  - `toggle` → `ConfigToggle`
+  - `text` → `ConfigTextInput`
+  - `file-upload` → `ConfigFileUpload`
+- `attributes()` on a section or field maps to Filament component methods, such as `label`, `helperText`, `placeholder`, `inputMode`, `aside`, and `description`.
+- `attributes()` can also be chained after `for(...)`:
+  ```php
+  Settings::group('Blog')
+      ->section('General')
+      ->for('blog.enabled', 'toggle')
+      ->attributes(['label' => 'Enable blog'])
+      ->for('blog.title', 'text')
+      ->attributes(['label' => 'Blog title']);
+  ```
+- Registrations are in-memory declarations made during boot; removing the package or its registration automatically removes its settings from the page.
+
 ### Override Config Using UI
 - This page allows especially developer to add, override or modify config.
 - `Config Key` is the key of the config e.g `app.name`, `app.debug`
