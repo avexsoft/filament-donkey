@@ -27,8 +27,8 @@ class SettingsManager
     public static function fieldTypes(): array
     {
         return [
-            'toggle'      => ConfigToggle::class,
-            'text'        => ConfigTextInput::class,
+            'toggle' => ConfigToggle::class,
+            'text' => ConfigTextInput::class,
             'file-upload' => ConfigFileUpload::class,
         ];
     }
@@ -47,7 +47,7 @@ class SettingsManager
         if (! isset($this->groups[$group][$section])) {
             $this->groups[$group][$section] = [
                 'attributes' => [],
-                'fields'     => [],
+                'fields' => [],
             ];
         }
     }
@@ -55,8 +55,8 @@ class SettingsManager
     public function addField(string $group, string $section, string $key, mixed $type, array $attributes = []): void
     {
         $this->groups[$group][$section]['fields'][$key] = [
-            'key'        => $key,
-            'type'       => $type,
+            'key' => $key,
+            'type' => $type,
             'attributes' => $attributes,
         ];
     }

@@ -11,7 +11,8 @@ class Section
         protected SettingsManager $settings,
         protected string $group,
         protected string $name,
-    ) {}
+    ) {
+    }
 
     public function for(string $key, mixed $type = 'text', array $attributes = []): Field
     {

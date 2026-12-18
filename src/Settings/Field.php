@@ -12,7 +12,8 @@ class Field
         protected string $group,
         protected string $section,
         protected string $key,
-    ) {}
+    ) {
+    }
 
     /**
      * @param  array<string, mixed>|Closure|string  $attributes

@@ -9,7 +9,8 @@ class Group
     public function __construct(
         protected SettingsManager $settings,
         protected string $name,
-    ) {}
+    ) {
+    }
 
     public function section(string $name): Section
     {
